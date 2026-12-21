@@ -1,0 +1,3 @@
+# 统一换行符，避免 Windows 与 macOS 之间把 JSONL 切成 CRLF 影响解析
+*.jsonl text eol=lf
+*.md text eol=lf

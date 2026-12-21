@@ -27,7 +27,7 @@ UTF-8 无 BOM，每行一个独立 JSON 对象，行与行之间用 `\n` 分隔�
 | canvasW | int | 画布宽度，像素 |
 | canvasH | int | 画布高度，像素 |
 | densityDpi | int | 屏幕密度，用于换算 dp |
-| device | string | 设备型号 |
+| device | string | 设备型号，公开仓库中统一脱敏为 `unknown` |
 | startedAt | long | 会话开始的 Unix 毫秒时间戳 |
 
 ### 2、point 行
@@ -73,6 +73,8 @@ UTF-8 无 BOM，每行一个独立 JSON 对象，行与行之间用 `\n` 分隔�
 4、压画像素已裁剪到 0~1，不会出现越界值。
 
 5、抬笔瞬间个别设备会报 `(0,0)` 的无效点，采集端已过滤，但解析时仍建议对 `x` 和 `y` 同时为 0 的点做丢弃。
+
+6、`device` 字段在公开仓库中统一替换为 `unknown`，真实型号只保留在本地私有副本。这不影响特征计算，`canvasW`、`canvasH`、`densityDpi` 已足够做坐标归一化。
 
 ## 当前能力边界
 
